@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comic website!</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  </head>
+</head>
+<body>
+
+    <style>
+    .custom-red {
+    background-color: #F0131E;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+    .custom-grey{
+    background-color: #C4C4C4;
+    padding: 1rem;
+    border-radius: 8px;
+    }
+
+
+</style>
+
+<div class="tabs is-medium">
+  <ul>
+    <li><a href ="/">Database search</a></li>
+    <li><a href = "/favourites">My favourites</a></li>
+    <li class="is-active"><a href = "/Charactersearch">character wiki search!</a></li>
+  </ul>
+</div>
+
+
+<form action = "/Charactersearch" method = "POST">
+<input class="input" type="text" placeholder="Enter Text" name = "character_search"/>
+<button class="button is-link" type="submit">Search</button>
+</form>
+
+{% if character_info and aliases %}
+<div class="columns">
+
+  <!-- Left: Description -->
+  <div class="column is-two-thirds">
+    {% if description %}
+      <div class="box">
+  {{ description | bulmafy | safe }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Right: Image, Name, Aliases -->
+  <div class="column is-one-third">
+    {% if image %}
+      <div class="box has-text-centered">
+        <img src = {{image}}>
+      </div>
+    {% endif %}
+
+    {% if name %}
+      <div class="box has-text-centered">
+        <strong>{{ name }}</strong>
+      </div>
+    {% endif %}
+
+    <div class="box">
+      <strong>Aliases:</strong><br>
+      {{ aliases }}<br><br>
+      <strong>Short description:</strong><br>
+      {{ character_info }}
+    </div>
+  </div>
+
+</div>
+{% endif %}
+
+</body>
+</html>

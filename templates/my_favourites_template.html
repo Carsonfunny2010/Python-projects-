@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comic website!</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  </head>
+</head>
+<body>
+
+    
+<style>
+  .custom-red {
+    background-color: #F0131E;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  .custom-grey{
+    background-color: #C4C4C4
+;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  
+</style>
+
+<div class="tabs is-medium">
+  <ul>
+    <li><a href ="/">Database search</a></li>
+    <li class="is-active"><a href = "/favourites">My favourites</a></li>
+    <li><a href = "/Charactersearch">character wiki search!</a></li>
+  </ul>
+</div>
+
+
+
+
+
+<form action = "/" method = "POST">
+<input class="input" type="text" placeholder="Enter Text" name = "comic_name"/>
+<button class="button is-link" type="submit">Search</button>
+</form>
+
+<div class="box custom-grey">
+  {% for comic in comics %}
+    <div class="table-container custom-grey">
+      <table class="table is-fullwidth">
+        <thead>
+          <tr>
+            <th>Comic</th>
+            <th>Description</th>
+            <th>issue title</th>
+            <th>writer(s)</th>
+            <th>main artist</th>            
+        </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{comic[0]}}</td>
+            <td>{{comic[1]}}</td>
+            <td>{{comic[2]}}</td>
+            <td>{{comic[3]}}</td>
+            <td>{{comic[4]}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  {% endfor %}
+</div>
+</body>
+</html>
